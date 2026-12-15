@@ -61,7 +61,7 @@ function calcola() {
   $("barra-mix").style.transform = `scaleX(${mix / max})`;
   const quota = frontiera ? 1 - mix / frontiera : 0;
   $("risparmio").innerHTML = frontiera
-    ? `Con il mix risparmi <b>${euro(frontiera - mix)}</b> al mese, ${articolo(Math.round(quota * 100))}<b>${Math.round(quota * 100)}%</b>. Il lavoro di frontiera resta sul modello di frontiera.`
+    ? `Con il mix risparmi <b>${euro(frontiera - mix)}</b> ogni mese, ${articolo(Math.round(quota * 100))}<b>${Math.round(quota * 100)}%</b>. Il lavoro difficile resta al modello di frontiera.`
     : "";
 }
 
@@ -73,7 +73,7 @@ async function avvio() {
   } catch {
     S = RISERVA;
   }
-  let fonte = "Ore di esempio: cambiale con quelle della tua azienda.";
+  let fonte = "Ore di esempio: sostituiscile con quelle della tua azienda.";
   try {
     const r = await fetch("/ore.json");
     if (r.ok) {
@@ -83,9 +83,9 @@ async function avvio() {
     }
   } catch {}
   $("fonte-ore").textContent = fonte;
-  $("nome-frontiera").textContent = "Tutto su " + nome(S.confronto);
-  $("prezzi-letti").textContent = `Prezzi in dollari letti da OpenRouter il ${S.prezzi_letti}. Mese = 4,33 settimane.`;
-  $("prezzi-barra").textContent = `prezzi OpenRouter · ${S.prezzi_letti}`;
+  $("nome-frontiera").textContent = "Tutto affidato a " + nome(S.confronto);
+  $("prezzi-letti").textContent = `Prezzi in dollari presi da OpenRouter il ${S.prezzi_letti}. Un mese vale 4,33 settimane.`;
+  $("prezzi-barra").textContent = `listino OpenRouter · ${S.prezzi_letti}`;
 
   const tb = $("righe");
   for (const [k, c] of Object.entries(S.compiti)) {

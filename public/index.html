@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Router AI</title>
+<meta name="theme-color" content="#121111">
 <link rel="preload" href="/fonts/Geist.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/fonts/fonts.css">
 <link rel="stylesheet" href="/base.css">
@@ -24,8 +25,8 @@
 
 <main class="chat" id="chat">
   <section class="vuoto" id="vuoto">
-    <h1>Scrivi un lavoro. Il router sceglie il modello che basta</h1>
-    <p>Sei compiti, sei modelli. Per ogni risposta vedi quale modello l'ha scritta e quanto è costata.</p>
+    <h1>Descrivi il compito. Il router trova il modello giusto</h1>
+    <p>Sei tipi di lavoro, sei modelli. Per ogni risposta vedi chi l'ha scritta e quanto è costata.</p>
     <ul class="proposte" id="proposte"></ul>
   </section>
   <ol class="filo" id="filo"></ol>
@@ -33,14 +34,14 @@
 
 <form class="compositore" id="compositore">
   <div class="campo">
-    <textarea id="testo" rows="1" placeholder="Scrivi una richiesta di lavoro" aria-label="Richiesta"></textarea>
-    <button type="submit" class="invia" id="invia" aria-label="Invia">
+    <textarea id="testo" rows="1" placeholder="Descrivi cosa ti serve" aria-label="Richiesta"></textarea>
+    <button type="submit" class="invia" id="invia" aria-label="Manda">
       <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M9 14V4M4.5 8.5 9 4l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </button>
   </div>
   <div class="sotto-campo">
     <span id="classificatore"></span>
-    <span><kbd>⌘</kbd><kbd>↵</kbd> per inviare</span>
+    <span><kbd>⌘</kbd><kbd>↵</kbd> per mandare</span>
   </div>
 </form>
 
@@ -62,7 +63,7 @@
       <span class="chi"></span>
       <span class="quanto"></span>
     </header>
-    <div class="corpo"><p class="attesa">Scrive…</p></div>
+    <div class="corpo"><p class="attesa">Sta scrivendo…</p></div>
   </article>
 </template>
 

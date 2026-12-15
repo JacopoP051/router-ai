@@ -3,12 +3,12 @@ let STATO = null;
 let OCCUPATO = false;
 
 const PROPOSTE = [
-  ["scrivere", "Rispondi al cliente Rossi Srl che chiede quando arriva l'ordine 4521: è partito ieri con BRT."],
-  ["estrarre", "Da questo testo prendi numero, data, fornitore e totale e mettili in una tabella: «Fattura n. 318 del 02/12/2026, Bianchi Logistica Srl, imponibile 1.240 €, IVA 22%, totale 1.512,80 €»."],
-  ["tradurre", "Traduci in inglese per un cliente tedesco: «La spedizione partirà lunedì. Il collaudo dell'impianto è previsto entro fine mese»."],
-  ["analizzare", "Clausola vecchia: «Penale dell'1% per ogni settimana di ritardo, massimo 5%». Clausola nuova: «Penale del 2% per ogni settimana di ritardo, massimo 10%, recesso dopo 4 settimane». Cosa cambia per noi fornitori?"],
-  ["costruire", "Scrivi uno script Python che ogni mattina scarica gli ordini da un file CSV e li carica in un foglio Google."],
-  ["dati personali", "Prepara la lettera di richiamo per Mario Bianchi, CF BNCMRA80A01H501U, assente ingiustificato dal 3 al 9 novembre."],
+  ["scrivere", "Rispondi alla cliente Verdi Spa che chiede quando arriva l'ordine 7310: è stato spedito stamattina con GLS."],
+  ["estrarre", "Da questo testo ricava numero, data, fornitore e totale e mettili in una tabella: «Fattura n. 412 del 11/12/2026, Neri Trasporti Srl, imponibile 2.150 €, IVA 22%, totale 2.623 €»."],
+  ["tradurre", "Traduci in francese per un cliente di Lione: «La consegna avverrà martedì. Il collaudo della macchina è previsto entro metà mese»."],
+  ["analizzare", "Contratto vecchio: «Penale dello 0,5% per ogni settimana di ritardo, massimo 4%». Contratto nuovo: «Penale dell'1,5% per ogni settimana di ritardo, massimo 9%, risoluzione dopo 3 settimane». Cosa cambia per noi fornitori?"],
+  ["costruire", "Scrivi uno script Python che ogni sera legge le consegne da un file CSV e le copia in un foglio Google."],
+  ["dati personali", "Scrivi la lettera di richiamo per Luca Rossi, CF RSSLCU85M10F205X, assente senza giustificazione dal 10 al 14 novembre."],
 ];
 
 // ---------- formati ----------
@@ -103,7 +103,7 @@ function disegnaBinari(svg, decisione) {
   const xF = W - 200; // le fermate
   svg.innerHTML = "";
   svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
-  svg.setAttribute("aria-label", decisione ? `Smistata su ${nome(decisione.modello)}` : "Smistamento in corso");
+  svg.setAttribute("aria-label", decisione ? `Smistata verso ${nome(decisione.modello)}` : "Smistamento in svolgimento");
   svg.classList.toggle("attesa", !decisione);
 
   const sotto = el("g"), sopra = el("g");
@@ -156,13 +156,13 @@ function bloccoRisposta(modello, tipo) {
   const a = $("#t-risposta").content.firstElementChild.cloneNode(true);
   if (tipo) a.classList.add(tipo);
   $(".chi", a).textContent = nome(modello);
-  $(".corpo .attesa", a).textContent = `${nome(modello)} sta scrivendo…`;
+  $(".corpo .attesa", a).textContent = `${nome(modello)} sta preparando la risposta…`;
   return a;
 }
 
 function riempi(a, e) {
   $(".quanto", a).textContent = `${dollari(e.costo)} · ${e.token_uscita.toLocaleString("it-IT")} token · ${secondi(e.secondi)}`;
-  $(".corpo", a).innerHTML = md(e.risposta) || '<p class="attesa">Il modello non ha restituito testo.</p>';
+  $(".corpo", a).innerHTML = md(e.risposta) || '<p class="attesa">Il modello non ha mandato nessun testo.</p>';
 }
 
 function errore(a, msg) {
@@ -182,7 +182,7 @@ async function invia(testo) {
   $("#filo").append(t);
   const svg = $(".binari", t);
   disegnaBinari(svg, null);
-  $(".decisione", t).textContent = "Smisto la richiesta…";
+  $(".decisione", t).textContent = "Sto smistando la richiesta…";
   scorri(t);
 
   try {
@@ -192,7 +192,7 @@ async function invia(testo) {
     const dp = d.modello === STATO.dati_personali.modello_europeo;
     $(".decisione", t).innerHTML =
       `${esc(c.etichetta)} al ${Math.round(d.probabilita[d.compito] * 100)}%` +
-      (dp ? ` · <span class="dp">dati personali, devio sul modello europeo</span>` : "") +
+      (dp ? ` · <span class="dp">dati personali: passo al modello europeo</span>` : "") +
       ` → <b>${esc(nome(d.modello))}</b><span class="ms">${d.ms.toLocaleString("it-IT")} ms · ${esc(d.classificatore)}</span>`;
 
     const frontiera = d.modello === STATO.confronto;
@@ -207,7 +207,7 @@ async function invia(testo) {
       az.className = "azioni";
       az.innerHTML = `<button class="secondario" type="button">
         <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 5h10M9 2l3 3-3 3M14 11H4M7 8l-3 3 3 3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        Confronta con ${esc(nome(STATO.confronto))}</button>`;
+        Metti a confronto con ${esc(nome(STATO.confronto))}</button>`;
       $(".risposte", t).append(az);
       $("button", az).onclick = () => confronta(t, testo, e, az);
     }
@@ -241,7 +241,7 @@ async function confronta(t, testo, nostra, az) {
       </div>
       <div class="volte">
         <div class="numero">${v ? (v >= 1.05 ? volte(v) + "×" : "≈") : "n.d."}</div>
-        <div class="didascalia">${v && v >= 1.05 ? `${esc(nome(e.modello))} costa ${volte(v)} volte di più` : "Costo simile"}</div>
+        <div class="didascalia">${v && v >= 1.05 ? `con ${esc(nome(e.modello))} paghi ${volte(v)} volte tanto` : "Costo quasi uguale"}</div>
       </div>`;
     $(".risposte", t).append(s);
     scorri(s);
@@ -266,11 +266,11 @@ $("#testo").addEventListener("keydown", (ev) => {
 
 async function avvio() {
   STATO = await json("/api/stato");
-  $("#prezzi").textContent = `prezzi OpenRouter · ${STATO.prezzi_letti}`;
+  $("#prezzi").textContent = `listino OpenRouter · ${STATO.prezzi_letti}`;
   $("#classificatore").textContent = {
-    simplejev: "classificatore: Simple Jev, open source",
+    simplejev: "classificatore: Simple Jev (open source)",
     llm: "classificatore: Qwen4 35B",
-    laya: "classificatore: Laya, in locale",
+    laya: "classificatore: Laya (in locale)",
   }[STATO.classificatore] || "";
   const ul = $("#proposte");
   for (const [tag, testo] of PROPOSTE) {
